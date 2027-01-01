@@ -215,11 +215,9 @@ public class HttpRestHandler extends SimpleChannelInboundHandler<FullHttpRequest
     }
 
     static ChannelFuture respContentLength(ByteBuf content, ChannelHandlerContext ctx, HttpHeaders headers) {
-        FullHttpResponse response = new DefaultFullHttpResponse(HttpVersion.HTTP_1_1, HttpResponseStatus.OK);
+        FullHttpResponse response = new DefaultFullHttpResponse(HttpVersion.HTTP_1_1, HttpResponseStatus.OK, content);
         response.headers().add(headers);
         response.headers().set(HttpHeaderNames.CONTENT_LENGTH, content.readableBytes());
-
-        response.content().writeBytes(content);
         return ctx.writeAndFlush(response);
     }
 
